@@ -6,14 +6,18 @@ require_once __DIR__ . '/config.php';
 function send_cors_headers(): void
 {
     $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
-    $allowed = array_filter([
-        APP_ORIGIN,
+    $configured = array_map('trim', explode(',', APP_ORIGIN));
+    $allowed = array_filter(array_merge($configured, [
         'http://localhost:5173',
         'http://127.0.0.1:5173',
         'http://localhost:5174',
         'http://localhost',
-    ]);
-    if ($origin !== '' && in_array($origin, $allowed, true)) {
+    ]));
+    $isAllowed = $origin !== '' && (
+        in_array($origin, $allowed, true)
+        || (bool)preg_match('#^https://[a-z0-9-]+\.vercel\.app$#i', $origin)
+    );
+    if ($isAllowed) {
         header("Access-Control-Allow-Origin: $origin");
         header('Access-Control-Allow-Credentials: true');
         header('Vary: Origin');
