@@ -10,6 +10,8 @@ export class ApiError extends Error {
   }
 }
 
+const API_BASE = (import.meta.env.VITE_API_URL ?? '').replace(/\/+$/, '')
+
 let csrfToken = ''
 
 export function setCsrfToken(token: string) {
@@ -29,7 +31,7 @@ async function request<T>(method: string, path: string, body?: unknown, isMultip
     headers['Content-Type'] = 'application/json'
   }
 
-  const res = await fetch(path, {
+  const res = await fetch(`${API_BASE}${path}`, {
     method,
     credentials: 'include',
     headers,
