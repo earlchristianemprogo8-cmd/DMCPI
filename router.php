@@ -9,6 +9,13 @@ declare(strict_types=1);
 $uriPath = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
 $clean = '/' . ltrim($uriPath, '/');
 
+if ($clean === '/') {
+    http_response_code(200);
+    header('Content-Type: application/json; charset=utf-8');
+    echo json_encode(['ok' => true, 'service' => 'dmcpi-api']);
+    exit;
+}
+
 // Support optional project folder prefix when served under /dmcpi-api/...
 if (str_starts_with($clean, '/dmcpi-api/')) {
     $clean = substr($clean, strlen('/dmcpi-api'));
