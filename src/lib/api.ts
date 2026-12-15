@@ -22,7 +22,7 @@ export function getCsrfTokenValue() {
   return csrfToken
 }
 
-async function request<T>(method: string, path: string, body?: unknown, isMultipart = false): Promise<T> {
+async function request<T>(method: string, path: string, body?: unknown, isMultipart = false, retried = false): Promise<T> {
   const headers: Record<string, string> = {}
   if (csrfToken && method !== 'GET') {
     headers['X-CSRF-Token'] = csrfToken
@@ -50,6 +50,17 @@ async function request<T>(method: string, path: string, body?: unknown, isMultip
 
   if (typeof parsed.csrfToken === 'string') {
     setCsrfToken(parsed.csrfToken)
+  }
+
+  if (
+    !retried &&
+    res.status === 403 &&
+    method !== 'GET' &&
+    typeof parsed.error === 'string' &&
+    parsed.error.toLowerCase().includes('csrf')
+  ) {
+    await request('GET', '/api/auth/csrf', undefined, false, true).catch(() => {})
+    return request<T>(method, path, body, isMultipart, true)
   }
 
   if (!res.ok || parseError) {
