@@ -1,6 +1,14 @@
 <?php
 declare(strict_types=1);
 
+set_exception_handler(function (Throwable $e): void {
+    if (!headers_sent()) {
+        http_response_code(500);
+        header('Content-Type: application/json; charset=utf-8');
+    }
+    echo json_encode(['error' => 'Server error: ' . $e->getMessage()]);
+});
+
 /**
  * Front-controller router for PHP built-in server (`php -S 127.0.0.1:8000 router.php`).
  * Maps /api/{auth,public,admin,agent}/* requests to the role-organized PHP files.
