@@ -1,0 +1,11 @@
+{
+  "title": "Diamond Memorial Care Plans",
+  "description": "Manage insurance plan holders, agents, payments, and reports with a secure admin dashboard and public payment history search for plan holders.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

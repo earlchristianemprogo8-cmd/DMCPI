@@ -1,0 +1,52 @@
+@import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-display: 'Source Serif 4', Georgia, serif;
+  --font-sans: 'Public Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --color-ink: #0d2429;
+  --color-paper: #f6f8f7;
+  --color-mist: #eef2f1;
+  --color-line: #dde4e2;
+  --color-brand: #0f6b7a;
+  --color-brand-deep: #0a4f5b;
+  --color-brand-soft: #e3f0f1;
+  --color-leaf: #3f8f33;
+  --color-leaf-soft: #e8f3e3;
+  --color-amber: #a86410;
+  --color-amber-soft: #fbf0df;
+  --color-alert: #b3261e;
+  --color-alert-soft: #fbe9e7;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background: var(--color-paper);
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: var(--color-brand-soft);
+    color: var(--color-brand-deep);
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+  }
+  *:hover {
+    scrollbar-color: #c5d0ce transparent;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  .print-area {
+    position: absolute;
+    inset: 0;
+  }
+}
